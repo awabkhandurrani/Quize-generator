@@ -6,9 +6,11 @@ from groq import Groq
 
 load_dotenv()
 
+MODEL_NAME = "openai/gpt-oss-120b"
+
 st.set_page_config(page_title="AI Quiz generator", page_icon="📝", layout="centered")
 st.title("AI Quiz generator")
-st.caption("Powered by Groq (`llama-3.1-8b-instant`)")
+st.caption(f"Powered by Groq (`{MODEL_NAME}`)")
 
 api_key = os.getenv("GROQ_API_KEY") or st.text_input(
     "Enter your Groq API Key", type="password", help="Get a key from console.groq.com"
@@ -43,7 +45,7 @@ def generate_quiz(key: str, quiz_topic: str, count: int, level: str) -> list[dic
     )
 
     completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model=MODEL_NAME,
         messages=[
             {"role": "system", "content": "You are a precise quiz generator that outputs only valid JSON."},
             {"role": "user", "content": prompt},
